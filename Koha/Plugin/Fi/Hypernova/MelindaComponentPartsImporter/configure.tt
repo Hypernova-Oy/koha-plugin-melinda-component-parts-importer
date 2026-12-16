@@ -42,6 +42,11 @@
         </fieldset>
 
         <fieldset>
+        <label for="pattern">Max component records to fetch: </label>
+        <input type="text" name="max_results" value="[% max_results | html %]" />
+        </fieldset>
+
+        <fieldset>
         <input type="hidden" name="table_id" value="detail|melindacpi_search_results" />
         <table>
             <thead>
