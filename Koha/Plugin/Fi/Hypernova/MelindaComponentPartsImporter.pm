@@ -145,6 +145,7 @@ sub configure {
         $template->param(
             available_matching_rules => \@matching_rules,
             default_matcher_id       => $self->retrieve_data('default_matcher_id'),
+            max_results              => $self->retrieve_data('max_results') // 1000,
             sru_target               => $self->retrieve_data('sru_target'),
             sru_targets              => Koha::Z3950Servers->search( { servertype => 'sru', recordtype => 'biblio' } ),
             table_columns            => $table_columns,
@@ -183,6 +184,12 @@ sub configure {
                 }
             );
         }
+
+        $self->store_data(
+            {
+                max_results => $cgi->param('max_results') // 1000,
+            }
+        );
 
         my @columnids = $cgi->multi_param("columnid");
         my @columns;
